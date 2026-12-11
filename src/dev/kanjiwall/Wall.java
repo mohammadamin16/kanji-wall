@@ -27,6 +27,36 @@ final class Wall {
 
     private Wall() {}
 
+    /** Store version the current standby image was rendered from (-1 = not yet this process). */
+    private static int appliedVersion = -1;
+    private static final Handler MAIN = new Handler(Looper.getMainLooper());
+    private static Runnable pending;
+
+    /**
+     * Re-renders shortly after a change so the image is current before the power button is pressed.
+     * Debounced, so tapping several kanji in a row writes once.
+     */
+    static void scheduleApply(final Activity a, final KanjiStore store) {
+        if (pending != null) MAIN.removeCallbacks(pending);
+        pending = new Runnable() {
+            @Override public void run() {
+                pending = null;
+                if (!a.isDestroyed()) applyIfChanged(a, store);
+            }
+        };
+        MAIN.postDelayed(pending, 1500);
+    }
+
+    /** Saves the selection and, if it changed since the last render, updates the standby image now. */
+    static void applyIfChanged(Activity a, KanjiStore store) {
+        if (pending != null) {
+            MAIN.removeCallbacks(pending);
+            pending = null;
+        }
+        store.save();
+        if (store.version() != appliedVersion) applyAsync(a, store, null);
+    }
+
     static boolean canWrite(Context c) {
         return c.checkSelfPermission(Manifest.permission.WRITE_EXTERNAL_STORAGE) == PackageManager.PERMISSION_GRANTED;
     }
@@ -47,6 +77,7 @@ final class Wall {
             if (done != null) done.onDone("Storage permission is needed to save the standby image");
             return;
         }
+        appliedVersion = store.version();
         final Bitmap bmp = render(a, store);
         final Handler main = new Handler(Looper.getMainLooper());
         new Thread(new Runnable() {

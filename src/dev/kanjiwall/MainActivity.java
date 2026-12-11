@@ -3,16 +3,9 @@ package dev.kanjiwall;
 import android.Manifest;
 import android.app.Activity;
 import android.app.AlertDialog;
-import android.content.Intent;
-import android.content.pm.PackageManager;
-import android.graphics.Bitmap;
 import android.graphics.Color;
 import android.graphics.Typeface;
 import android.os.Bundle;
-import android.os.Environment;
-import android.os.Handler;
-import android.os.Looper;
-import android.util.DisplayMetrics;
 import android.util.TypedValue;
 import android.view.Gravity;
 import android.view.View;
@@ -25,16 +18,11 @@ import android.widget.ScrollView;
 import android.widget.TextView;
 import android.widget.Toast;
 
-import java.io.File;
-import java.io.FileOutputStream;
-import java.io.IOException;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
 
 public class MainActivity extends Activity {
-    /** BOOX standby images live in /sdcard/Pictures; writing there means the launcher uses our file in place. */
-    static final String WALL_FILE = "kanji_wall.png";
     private static final int REQ_STORAGE = 1;
 
     private KanjiStore store;
@@ -42,27 +30,29 @@ public class MainActivity extends Activity {
     private final List<View> grids = new ArrayList<>();
     private final List<TextView> lessonCounts = new ArrayList<>();
     private final List<List<Kanji>> lessonLists = new ArrayList<>();
-    private boolean dirty;
     private boolean applyAfterPermission;
-    private final Handler main = new Handler(Looper.getMainLooper());
-    /** Re-render shortly after each change so the image is current before the power button is pressed. */
-    private final Runnable autoApply = new Runnable() {
-        @Override public void run() {
-            if (dirty) applyWall(false);
-        }
-    };
+    /** Store version the grids were last drawn from; lets onResume pick up changes made on the kanji page. */
+    private int shownVersion;
 
     private void markDirty() {
-        dirty = true;
-        main.removeCallbacks(autoApply);
-        main.postDelayed(autoApply, 1500);
+        Wall.scheduleApply(this, store);
     }
 
     @Override protected void onCreate(Bundle state) {
         super.onCreate(state);
-        store = new KanjiStore(this);
+        store = KanjiStore.get(this);
         setContentView(buildUi());
         refreshCounts();
+        shownVersion = store.version();
+    }
+
+    @Override protected void onResume() {
+        super.onResume();
+        if (store.version() != shownVersion) {
+            for (View g : grids) g.invalidate();
+            refreshCounts();
+            shownVersion = store.version();
+        }
     }
 
     private int dp(float v) {
@@ -117,7 +107,7 @@ public class MainActivity extends Activity {
         });
         bar.addView(onlyEnabled);
 
-        TextView hint = text("Tap a kanji to enable or disable it. Long-press for reading and meaning. "
+        TextView hint = text("Tap a kanji to enable or disable it. Long-press to open it fullscreen. "
                 + "Tap a lesson title to toggle the whole lesson.", 13, false);
         hint.setTextColor(Color.DKGRAY);
         bar.addView(hint);
@@ -137,14 +127,11 @@ public class MainActivity extends Activity {
             @Override public void onToggled() {
                 markDirty();
                 refreshCounts();
+                shownVersion = store.version();
             }
 
             @Override public void onDetails(Kanji k) {
-                new AlertDialog.Builder(MainActivity.this)
-                        .setTitle(k.ch + "   (lesson " + k.lesson + ")")
-                        .setMessage(k.meaning + "\n\n" + k.reading)
-                        .setPositiveButton("OK", null)
-                        .show();
+                KanjiActivity.open(MainActivity.this, k);
             }
         };
 
@@ -165,6 +152,7 @@ public class MainActivity extends Activity {
                     grids.get(index).invalidate();
                     markDirty();
                     refreshCounts();
+                    shownVersion = store.version();
                 }
             });
             list.addView(header);
@@ -205,6 +193,7 @@ public class MainActivity extends Activity {
         for (View g : grids) g.invalidate();
         markDirty();
         refreshCounts();
+        shownVersion = store.version();
     }
 
     private void refreshCounts() {
@@ -215,86 +204,43 @@ public class MainActivity extends Activity {
         }
     }
 
-    private Bitmap renderWall() {
-        DisplayMetrics m = new DisplayMetrics();
-        getWindowManager().getDefaultDisplay().getRealMetrics(m);
-        int w = Math.min(m.widthPixels, m.heightPixels);
-        int h = Math.max(m.widthPixels, m.heightPixels);
-        return WallRenderer.render(store, w, h);
-    }
-
     private void preview() {
         ImageView iv = new ImageView(this);
-        iv.setImageBitmap(renderWall());
+        iv.setImageBitmap(Wall.render(this, store));
         iv.setAdjustViewBounds(true);
         iv.setBackgroundColor(Color.WHITE);
         new AlertDialog.Builder(this).setView(iv).setPositiveButton("Close", null).show();
     }
 
-    private boolean hasStoragePermission() {
-        return checkSelfPermission(Manifest.permission.WRITE_EXTERNAL_STORAGE) == PackageManager.PERMISSION_GRANTED;
-    }
-
-    /** Renders the wall to /sdcard/Pictures and tells the BOOX launcher to use it as the standby image. */
-    private void applyWall(final boolean userAction) {
-        store.save();
-        if (!hasStoragePermission()) {
+    /** "Set standby" button: always re-renders and reports the result. */
+    private void applyWall(boolean userAction) {
+        if (!Wall.canWrite(this)) {
             if (userAction) {
                 applyAfterPermission = true;
                 requestPermissions(new String[]{Manifest.permission.WRITE_EXTERNAL_STORAGE}, REQ_STORAGE);
             }
             return;
         }
-        final Bitmap bmp = renderWall();
-        new Thread(new Runnable() {
-            @Override public void run() {
-                final String error = writeAndRegister(bmp);
-                if (!userAction) return;
-                main.post(new Runnable() {
-                    @Override public void run() {
-                        Toast.makeText(MainActivity.this,
-                                error == null ? "Standby updated. Press the power button to see it." : error,
-                                Toast.LENGTH_LONG).show();
-                    }
-                });
+        Wall.applyAsync(this, store, new Wall.Done() {
+            @Override public void onDone(String error) {
+                Toast.makeText(MainActivity.this,
+                        error == null ? "Standby updated. Press the power button to see it." : error,
+                        Toast.LENGTH_LONG).show();
             }
-        }).start();
-        dirty = false;
-    }
-
-    private String writeAndRegister(Bitmap bmp) {
-        File dir = Environment.getExternalStoragePublicDirectory(Environment.DIRECTORY_PICTURES);
-        if (!dir.exists() && !dir.mkdirs()) return "Cannot create " + dir;
-        File out = new File(dir, WALL_FILE);
-        File tmp = new File(dir, WALL_FILE + ".tmp");
-        try (FileOutputStream fos = new FileOutputStream(tmp)) {
-            bmp.compress(Bitmap.CompressFormat.PNG, 100, fos);
-        } catch (IOException e) {
-            return "Write failed: " + e.getMessage();
-        }
-        if (!tmp.renameTo(out)) return "Cannot replace " + out;
-        // Onyx launcher (com.onyx ScreensaverReceiver): type 16 = fixed standby image.
-        Intent i = new Intent("onyx.action.SCREENSAVER");
-        i.putExtra("type", 16);
-        i.putExtra("file", out.getAbsolutePath());
-        i.putExtra("show_result_hint", false);
-        sendBroadcast(i);
-        return null;
+        });
     }
 
     @Override public void onRequestPermissionsResult(int code, String[] perms, int[] results) {
         if (code == REQ_STORAGE && applyAfterPermission) {
             applyAfterPermission = false;
-            if (hasStoragePermission()) applyWall(true);
+            if (Wall.canWrite(this)) applyWall(true);
             else Toast.makeText(this, "Storage permission is needed to save the standby image", Toast.LENGTH_LONG).show();
         }
     }
 
     @Override protected void onPause() {
         super.onPause();
-        main.removeCallbacks(autoApply);
-        store.save();
-        // Leaving the app (e.g. pressing power) keeps the standby image in sync without tapping "Set standby".
-        if (dirty) applyWall(false);
+        // Leaving the app (pressing power, opening a kanji page) keeps the standby image in sync.
+        Wall.applyIfChanged(this, store);
     }
 }

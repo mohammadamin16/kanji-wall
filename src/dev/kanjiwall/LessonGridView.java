@@ -10,7 +10,7 @@ import android.view.View;
 
 import java.util.List;
 
-/** One lesson's kanji as a tappable grid. Tap toggles; long-press shows reading and meaning. */
+/** One lesson's kanji as a tappable grid. Tap toggles; long-press opens the fullscreen page. */
 final class LessonGridView extends View {
     interface Listener {
         void onToggled();
