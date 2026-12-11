@@ -8,14 +8,14 @@ A small Android app for ONYX BOOX e-readers. It turns the Genki kanji you are st
 
 <p align="center">
   <img src="docs/app.png" width="32%" alt="Kanji picker grouped by Genki lesson; enabled kanji in bold boxes, disabled ones grayed out">
-  <img src="docs/kanji.png" width="32%" alt="Fullscreen page for 天 with meaning, readings and an On wall toggle">
+  <img src="docs/stroke-order.gif" width="32%" alt="Fullscreen page drawing 時 stroke by stroke, with meaning, readings and an On wall toggle">
   <img src="docs/standby.png" width="32%" alt="BOOX standby screen showing all Genki kanji, enabled ones bold and the rest faded">
 </p>
-<p align="center"><sub>Picker · fullscreen kanji (long-press) · standby screen</sub></p>
+<p align="center"><sub>Picker · fullscreen kanji with stroke-order animation (long-press) · standby screen</sub></p>
 
 ## Fullscreen kanji page
 
-Long-press any kanji to open it fullscreen in textbook-style Mincho type on a practice square. The page shows its meaning and its on/kun readings, and has an **On wall** toggle. Use Prev/Next, a left/right swipe or the page keys to move through all 317 kanji.
+Long-press any kanji to open it fullscreen on a practice square. The kanji is drawn stroke by stroke in the correct stroke order over a faint outline of the whole character. Tap the square to replay it. The page shows its meaning and its on/kun readings, and has an **On wall** toggle. Use Prev/Next, a left/right swipe or the page keys to move through all 317 kanji.
 
 ## Build
 
@@ -27,3 +27,7 @@ adb install -r build/kanji-wall.apk
 ```
 
 You need Android SDK build-tools 35.0.0, platform android-35 and JDK 17 (set `ANDROID_HOME` / `JAVA_HOME_17` if they are not in the default locations). The APK is signed with the local debug keystore.
+
+## Credits
+
+Stroke-order data comes from [KanjiVG](http://kanjivg.tagaini.net) © Ulrich Apel, licensed [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/). `assets/kanji_strokes.tsv` is generated from it by `tools/kanjivg_to_tsv.py`. Kanji list from [genki-db](https://github.com/cemulate/genki-db).

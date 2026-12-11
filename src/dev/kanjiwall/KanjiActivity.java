@@ -131,6 +131,11 @@ public class KanjiActivity extends Activity {
         swipes = new GestureDetector(this, new GestureDetector.SimpleOnGestureListener() {
             @Override public boolean onDown(MotionEvent e) { return true; }
 
+            @Override public boolean onSingleTapUp(MotionEvent e) {
+                kanjiView.replay();
+                return true;
+            }
+
             @Override public boolean onFling(MotionEvent a, MotionEvent b, float vx, float vy) {
                 if (a == null || b == null) return false;
                 float dx = b.getX() - a.getX();
