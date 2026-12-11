@@ -1,0 +1,317 @@
+3	一	イチ; イッ; ひと	one
+3	二	ニ; ふた	two
+3	三	サン; みっ	three
+3	四	よん; よ; よっ; シ	four
+3	五	ゴ; いつ	five
+3	六	ロク; ロッ; むっ	six
+3	七	シチ; なな	seven
+3	八	ハチ; ハッ; やっ	eight
+3	九	キュウ; ク; ここの	nine
+3	十	ジュウ; ジュッ; とお	ten
+3	百	ヒャク; ピャク; ビャク	hundred
+3	千	セン; ゼン	thousand
+3	万	マン	ten thousand
+3	円	エン	yen
+3	時	ジ; とき	time; o'clock
+4	日	ニ; ニチ; び; ひ; ニッ	sun; day; daytime
+4	本	ホン; もと	origin; book
+4	人	ジン; ひと; ニン	person
+4	月	ゲツ; ガツ; つき	counter for name of month; moon
+4	火	カ; ひ	fire
+4	水	スイ; みず	water
+4	木	モク; き	tree; wood
+4	金	キン; かね	gold
+4	土	ド; つち	earth; soil
+4	曜	ヨウ	weekday
+4	上	うえ; ジョウ	top; above; on
+4	下	した; カ	under; beneath; below; bottom
+4	中	なか; チュウ; ジュウ	inside; within
+4	半	ハン	half
+5	山	やま; サン	mountain
+5	川	かわ; がわ	river
+5	元	ゲン	origin
+5	気	キ	spirit; mind; energy
+5	私	わたし; シ	I
+5	今	いま; コン	now; present
+5	田	た; だ	rice field
+5	女	おんな; ジョ	woman; girl; female
+5	男	おとこ; ダン	man; male
+5	見	み; ケン	to see
+5	行	い; コウ; キョウ	to go
+5	食	た; ショク	to eat
+5	飲	の; イン	to drink
+5	天	テン	heaven
+6	東	ひがし；トウ	east
+6	西	にし；セイ；サイ	west
+6	南	みなみ；ナン	south
+6	北	きた；ホク；ホッ	north
+6	口	ぐち；くち；コウ	mouth
+6	出	で；だ；シュッ；シュツ	to exit
+6	右	みぎ；ウ；ユウ	right
+6	左	ひだり；サ	left
+6	分	フン；プン；ブン	minute; to divide
+6	先	セン；さき	previous; ahead
+6	生	セイ；う；ショウ	birth
+6	大	ダイ；おお；タイ	big
+6	学	ガク；ガッ；まな	learning
+6	外	ガイ；そと	outside
+6	国	コク；ゴク；くに	country
+7	京	キョウ	capital
+7	子	こ；シ	child
+7	小	ちい；ショウ	small
+7	会	あ；カイ	to meet
+7	社	シャ；ジャ	company
+7	父	ちち；とう；フ	father
+7	母	はは；かあ；ボ	mother
+7	高	たか；コウ	high
+7	校	コウ	school
+7	毎	マイ	every
+7	語	ゴ	word
+7	文	ブン	sentence
+7	帰	かえ；キ	to return
+7	入	はい；いり；い；ニュウ	to enter
+8	員	イン	member
+8	新	あたら；シン	new
+8	聞	き；ブン	to listen
+8	作	つく；サク	to make
+8	仕	シ	to serve
+8	事	ごと；こと；ジ	thing
+8	電	デン	electricity
+8	車	くるま；シャ	car
+8	休	やす；キュウ	to rest
+8	言	い；ゲン	to say
+8	読	よ；ドク	to read
+8	思	おも；シ	to think
+8	次	つぎ；ジ	next
+8	何	なに；なん	what
+9	午	ゴ	noon
+9	後	ゴ；あと；うし	after
+9	前	まえ；ゼン	before
+9	名	な；メイ	name
+9	白	しろ；ハク	white
+9	雨	あめ；ウ	rain
+9	書	か；ショ	to write
+9	友	とも；ユウ	friend
+9	間	カン；あいだ	between
+9	家	いえ；カ	house
+9	話	はな；はなし；ワ	to speak
+9	少	すこ；すく；ショウ	little
+9	古	ふる；コ	old
+9	知	し；チ	to know
+9	来	く；き；こ；ライ	to come
+10	住	す；ジュウ	to live
+10	正	ショウ；ただ	right
+10	年	ネン；とし	year
+10	売	う；バイ	to sell
+10	買	か	to buy
+10	町	まち；チョウ	town
+10	長	なが；チョウ	long
+10	道	みち；ドウ	way
+10	雪	ゆき；セツ	snow
+10	立	た；リツ	to stand
+10	自	ジ	self
+10	夜	よる；よ；ヤ	night
+10	朝	あさ；チョウ	morning
+10	持	も；ジ	to hold
+11	手	て；シュ	hand
+11	紙	がみ；かみ；シ	paper
+11	好	す；コウ；この	favorite; to like
+11	近	ちか；キン	near
+11	明	あか；メイ	bright
+11	病	ビョウ	ill; sick
+11	院	イン	institution
+11	映	エイ；うつ	to reflect
+11	画	ガ；カク	picture
+11	歌	うた；カ	to sing
+11	市	シ；いち	city
+11	所	ところ；どころ；ジョ；ショ	place
+11	勉	ベン；つと	to make efforts
+11	強	キョウ；ゴウ；つよ	strong
+11	有	ユウ；あ	to exist
+11	旅	リョ；たび	travel
+12	昔	むかし	ancient times
+12	々		symbol of repetition of a kanji
+12	神	かみ；ジン；シン	God
+12	早	はや；ツウ	early
+12	起	お；キ	to get up
+12	牛	うし；ギュウ	cow
+12	使	つか；シ	to use
+12	働	はたら；ばたら；ドウ	to work
+12	連	つ；レン	to link
+12	別	わか；ベツ	to separate
+12	度	ド	time; degrees
+12	赤	あか；セキ	red
+12	青	あお；セイ	blue
+12	色	いろ；シキ；ショク	color
+13	物	もの；ブシ	thing
+13	鳥	とり；チョウ	bird
+13	料	リョウ	ingredients; fare
+13	理	リ	reason
+13	特	トク；トッ	special
+13	安	やす；アン	cheap; ease
+13	飯	ハン	food; cooked rice
+13	肉	ニク	meat
+13	悪	わる；アク	bad; wrong
+13	体	からだ；タイ	body
+13	空	クウ；そら；あ；から	sky; empty
+13	港	コウ；みなと	port; harbor
+13	着	つき；チャク	to reach; to wear
+13	同	おな；ドウ	same
+13	海	うみ；カイ	sea
+13	昼	ひる；チュウ	noon; daytime
+14	彼	かれ；かの	he
+14	代	ダイ；か	age; replace
+14	留	リュウ；ル；と	to stay; to keep
+14	族	ゾク	family; tribe
+14	親	おや；シン；した	parent; intimacy
+14	切	セツ；き；きっ	to cut
+14	英	エイ	English; excellent
+14	店	みせ；テン	shop
+14	去	キョ；コ；さ	past; to leave
+14	急	キュウ；いそ	to hurry; emergency
+14	乗	の；ジョウ	to ride
+14	当	トウ；あ	to hit
+14	音	オン；おと；ね	sound
+14	楽	ガク；たの；ガッ；ラク	pleasure
+14	医	イ	doctor; medicine
+14	者	シャ；もの	person
+15	死	し；シ	death; to die
+15	意	イ	mind; meaning
+15	味	ミ；あじ	flavor; taste
+15	注	チュウ；そそ	to pour; to shed
+15	夏	なつ；カ	summer
+15	魚	さかな；うお；ギョ	fish
+15	寺	てら；ジ	temple
+15	広	ひろ；コウ	spacious; wide
+15	転	テン；ころ	to roll over
+15	借	か；シャク；シャツ	to borrow
+15	走	はし；ソウ	to run
+15	建	たて；た；ケン	to build
+15	地	チ；ジ	ground
+15	場	ば；ジョウ	place
+15	足	あし；た；ソク	foot; leg
+15	通	とお；かよ；ツウ	to pass; to commute
+16	供	ども；とも；そな；キョウ	companion; offer
+16	世	セ；セイ；よ	world; generation
+16	界	カイ	world
+16	全	ゼン；まった	all
+16	部	ブ；へ	part; section
+16	始	はじ；シ	to begin
+16	週	シュウ	week
+16	以	イ	by means of; compared with
+16	考	かんが；コウ	to think; idea
+16	開	あ；ひら；カイ	to open
+16	屋	や；オク	shop; house
+16	方	かた；がた；ホウ	direction; person
+16	運	ウン；はこ	transport; luck
+16	動	ドウ；うご	to move
+16	教	おし；キョウ	to teach
+16	室	シツ	room
+17	歳	サイ；セイ	year; age
+17	習	なら；シュウ	to learn
+17	主	おも；シュ；ぬし	main; lord
+17	結	ケッ；ケツ；むす	to tie; to join
+17	婚	コン	marriage
+17	集	あつ；シュウ	to gather
+17	発	ハッ；ハツ；パツ	to start; to reveal
+17	表	ピョウ；ヒョウ；あらわ	to express; surface
+17	品	ヒン；しな	goods; refinement
+17	字	ジ	character; letter
+17	活	カツ；カッ	lively
+17	写	シャ；うつ	to copy
+17	真	シン；ま	true; reality
+17	歩	ある；ホ；ポ	to walk
+17	野	ヤ；の	field
+18	目	モク；め	eye
+18	的	テキ；まと	target; -ish
+18	力	ちから；リョク；リキ	power
+18	洋	ヨウ	ocean; overseas
+18	服	フク	clothes
+18	堂	ドウ	hall
+18	授	ジュ；さずか	to instruct
+18	業	ギョウ	business; vocation
+18	試	シ；こころ	test; to try
+18	験	ケン	to examine
+18	貸	か；タイ	to lend; load
+18	図	ト；ズ；はか	drawing; to devise
+18	館	カン	building; hall
+18	終	お；シュウ	end
+18	宿	シュク；やど	inn; to lodge in
+18	題	ダイ	title; topic
+19	春	はる；シュン	spring
+19	秋	あき；シュウ	autumn
+19	冬	ふゆ；トウ	winter
+19	花	はな；カ	flower
+19	様	さま；ヨウ	Mr.; Ms.; condition
+19	不	フ；ブ	negative; non-
+19	姉	あね；ねえ；シ	older sister
+19	兄	あに；にい；キョウ；ケイ	older brother
+19	漢	カン	China
+19	卒	ソツ	to graduate
+19	工	コウ；ク	craft; construction
+19	研	ケン；と	to polish; study
+19	究	キュウ；きわ	research
+19	質	シツ；シチ	quality; matter
+19	問	モン；と	question
+19	多	おお；タ	many; much
+20	皿	さら；ざら	plate
+20	声	こえ；セイ	voice
+20	茶	チャ；サ	tea
+20	止	と；シ	to stop
+20	枚	マイ	sheet of ...
+20	両	リョウ	both
+20	無	ム；ブ；な	none
+20	払	はら；ばら	to pay
+20	心	こころ；シン	heart; mind
+20	笑	わら；え；ショウ	to laugh
+20	絶	ゼッ；た；ゼツ	to discontinue
+20	対	タイ；ツイ	opposite
+20	痛	いた；ツウ	pain
+20	最	サイ；もっと	utmost
+20	続	つづ；ゾク	to continue
+21	信	シン	to trust; to believe in
+21	経	ケイ	to pass through
+21	台	タイ；ダイ	stand
+21	風	フウ；かぜ	wind
+21	犬	いぬ；ケン	dog
+21	初	はじ；ショ；はつ	first
+21	若	わか	young
+21	送	おく；ソウ	to send
+21	幸	しあわ；コウ；さいわ	happiness
+21	計	ケイ；はか	to measure
+21	遅	おく；おそ；チ	late
+21	配	パイ；くば；ハイ	to deliver
+21	弟	おとうと；ダイ；デ	young brother
+21	妹	いもうと；マイ	young sister
+21	重	かさ；シュウ；チョウ	heavy; to pile up
+22	記	キ	to write down
+22	銀	ギン	silver
+22	回	カイ；まわ	...times; to turn
+22	夕	ゆう	evening
+22	黒	くろ；コク	black
+22	用	ヨウ	task; to use
+22	守	ス；まも；シュ	to keep; to protect
+22	末	マツ；まえ	the end of
+22	待	ま；まち；タイ	to wait
+22	残	ザン；この	to remain
+22	番	バン	order; number
+22	駅	エキ	station
+22	説	セツ；セッ	theory; to explain
+22	案	アン	idea; proposal
+22	内	ナイ	inside; inner
+22	忘	わす；ボウ	to forget
+23	顔	かお；がお；ガン	face
+23	情	ジョウ；なさ	emotion; condition
+23	怒	おこ；いか；ド	to get angry
+23	変	ヘン；か	change; abnormal
+23	相	あい；ショウ；ソウ	mutual
+23	横	よこ；オウ	sideways
+23	比	くら；ヒ	to compare
+23	化	カ；ば；ケ	to change into
+23	違	ちが；イ	to differ
+23	悲	かな；ヒ	sad
+23	調	チョウ；しら	to investigate
+23	査	サ	to inspect
+23	果	カ；は	fruit; result
+23	感	カン	to sense; to feel
+23	答	こた；こたえ；トウ	answer
